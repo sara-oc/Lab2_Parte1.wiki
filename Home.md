@@ -14,5 +14,5 @@ En esta sección se encuentra toda la información y análisis teóricos que com
 
 5. Evaluación de resultados
 
-### II SISTEMA RAG
+### II. SISTEMA RAG
 
