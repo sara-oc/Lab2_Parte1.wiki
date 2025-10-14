@@ -1,4 +1,4 @@
-## RAG
+# RAG
 
 La Generación Aumentada por Recuperación (RAG, por sus siglas en inglés Retrieval Augmented Generation) es una técnica avanzada de inteligencia artificial que combina los modelos generativos de lenguaje (LLM) y los sistemas tradicionales de recuperación de información, como motores de búsqueda o bases de datos.
 
@@ -8,7 +8,7 @@ Para resolver esta limitación, surge la generación aumentada por recuperación
 
 <img width="800" height="472" alt="image" src="https://github.com/user-attachments/assets/3703179d-1175-443c-a167-76ba87acbebc" />
 
-# Funcionamiento
+## Funcionamiento
 El funcionamiento de RAG se basa en la integración de la recuperación de información y la generación de texto. Este enfoque permite que los modelos de lenguaje (LLM) produzcan respuestas precisas y actualizadas, fundamentadas en datos externos a su entrenamiento original.
 
 1. Se crean o conectan fuentes de datos externas al modelo.
@@ -32,10 +32,10 @@ De este modo, el texto resultante no solo refleja las habilidades lingüísticas
 
 4. Para mantener la precisión del sistema, es necesario actualizar periódicamente la biblioteca de conocimiento. De esta forma, el sistema RAG se mantiene dinámico y vigente, evitando que la información se vuelva obsoleta con el tiempo.
 
-# Algunos módelos de sistema RAG
+## Algunos módelos de sistema RAG
 Para efectos de este proyecto se usaron:
 
-## Embeddings
+# Embeddings
 
 Los embeddings son representaciones vectoriales densas de palabras, frases o incluso documentos, expresadas en un espacio continuo de baja dimensión.
 Su función principal es traducir el lenguaje humano en datos numéricos que los modelos de inteligencia artificial puedan procesar, comparar y razonar matemáticamente. 
@@ -46,7 +46,7 @@ Cada palabra o frase se transforma en un vector (una lista de números) que refl
 
 <img width="800" height="211" alt="image" src="https://github.com/user-attachments/assets/1863c342-705f-4b38-a002-bda7449f9440" />
 
-# Algunos módelos de embedding
+## Algunos módelos de embedding
 Para efectos de este proyecto se usaron:
 
 * sentence-transformers/all-MiniLM-L6-v2: Diseñado y optimizado para representar oraciones, párrafos o documentos completos como vectores densos de 384 dimensiones. Este modelo mapea cada texto a un espacio vectorial semántico, donde las frases con significados similares quedan más próximas entre sí. Está enfocado en el Inglés
