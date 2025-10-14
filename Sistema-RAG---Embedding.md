@@ -35,6 +35,14 @@ De este modo, el texto resultante no solo refleja las habilidades lingüísticas
 ## Algunos módelos de sistema RAG
 Para efectos de este proyecto se usaron:
 
+* mrm8488/bert-base-spanish-wwm-cased-finetuned-spa-squad2-es: Eeste modelo puede entender preguntas escritas en español y encontrar la respuesta exacta dentro de un texto, siendo muy útil para la comprensión de texto monlinguües.
+
+* deepset/minilm-uncased-squad2: Este modelo es una versión más ligera y eficiente. Se usa cuando se necesitan respuestas precisas y rápidas a partir de textos en inglés. El propósito en este proyecto es comprobar si un módelo en inglés puede mantener un buen rendimiento con documentos en español ya que presenta gran eficiencia y generalización, además de ser ampliamente probado en tareas de comprensión lectora
+
+* distilbert/distilbert-base-multilingual-cased: Este modelo es una versión más pequeña y rápida. Diseñado para entender y procesar varios idiomas al mismo tiempo. Se utiliza en tareas como clasificación de texto, análisis de sentimientos, búsqueda semántica o comprensión de preguntas en distintos idiomas.
+
+Los tres modelos permiten contrastar precisión, idioma y eficiencia ya que se evalua en español, ingles y multilingüe
+
 # Embeddings
 
 Los embeddings son representaciones vectoriales densas de palabras, frases o incluso documentos, expresadas en un espacio continuo de baja dimensión.
@@ -65,6 +73,9 @@ Todos tres enfocados en realizar un proceso de embedding, con diferencias entre 
 * https://arrobasystem.com/blogs/blog/retrieval-augmented-generation-revolucionando-la-generacion-de-contenidos-con-inteligencia-artificial
 * https://gustavo-espindola.medium.com/qu%C3%A9-son-los-embeddings-y-c%C3%B3mo-se-utilizan-en-la-inteligencia-artificial-con-python-45b751ed86a5
 * https://openwebinars.net/blog/embeddings/
+* https://huggingface.co/mrm8488/bert-base-spanish-wwm-cased-finetuned-spa-squad2-es
+* https://huggingface.co/deepset/minilm-uncased-squad2
+* https://huggingface.co/distilbert/distilbert-base-multilingual-cased
 * https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2
 * https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2#sentence-transformersparaphrase-multilingual-minilm-l12-v2
 * https://huggingface.co/intfloat/multilingual-e5-base
