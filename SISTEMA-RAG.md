@@ -1,6 +1,6 @@
 # Definición
 
-La Generación Aumentada por Recuperación (RAG, por sus siglas en inglés: Retrieval-Augmented Generation) es una técnica avanzada de inteligencia artificial que combina los modelos generativos de lenguaje (LLM) y los sistemas tradicionales de recuperación de información, como motores de búsqueda o bases de datos.
+La Generación Aumentada por Recuperación (RAG, por sus siglas en inglés Retrieval Augmented Generation) es una técnica avanzada de inteligencia artificial que combina los modelos generativos de lenguaje (LLM) y los sistemas tradicionales de recuperación de información, como motores de búsqueda o bases de datos.
 
 Los modelos de lenguaje de gran tamaño (LLM) se entrenan con volúmenes de datos y parámetros muy grandes. Gracias a ello, pueden generar texto original, responder preguntas, traducir idiomas o completar frases de manera coherente. Sin embargo, estos modelos solo pueden generar respuestas basadas en la información incluida en su conjunto de entrenamiento, la cual puede estar desactualizada o no incluir datos específicos de una organización o dominio.
 
