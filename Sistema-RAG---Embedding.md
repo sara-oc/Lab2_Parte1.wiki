@@ -50,6 +50,7 @@ Su función principal es traducir el lenguaje humano en datos numéricos que los
 
 Estas representaciones se almacenan en una base de datos vectorial, que funciona como una biblioteca de conocimiento accesible y optimizada para búsquedas semánticas.
 
+# Funcionamiento
 Cada palabra o frase se transforma en un vector (una lista de números) que refleja su significado semántico y contextual.
 
 <img width="800" height="211" alt="image" src="https://github.com/user-attachments/assets/1863c342-705f-4b38-a002-bda7449f9440" />
