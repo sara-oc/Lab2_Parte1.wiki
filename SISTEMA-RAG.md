@@ -32,6 +32,8 @@ De este modo, el texto resultante no solo refleja las habilidades lingüísticas
 
 4. Para mantener la precisión del sistema, es necesario actualizar periódicamente la biblioteca de conocimiento. De esta forma, el sistema RAG se mantiene dinámico y vigente, evitando que la información se vuelva obsoleta con el tiempo.
 
+Para efectos de este proyecto se usaron:
+
 # Embeddings
 
 Los embeddings son representaciones vectoriales densas de palabras, frases o incluso documentos, expresadas en un espacio continuo de baja dimensión.
@@ -43,6 +45,16 @@ Cada palabra o frase se transforma en un vector (una lista de números) que refl
 
 <img width="800" height="211" alt="image" src="https://github.com/user-attachments/assets/1863c342-705f-4b38-a002-bda7449f9440" />
 
+Para efectos de este proyecto se usaron:
+
+* sentence-transformers/all-MiniLM-L6-v2: Diseñado y optimizado para representar oraciones, párrafos o documentos completos como vectores densos de 384 dimensiones. Este modelo mapea cada texto a un espacio vectorial semántico, donde las frases con significados similares quedan más próximas entre sí. Está enfocado en el Inglés
+
+* sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2: Está diseñado para mapear oraciones y párrafos a un espacio vectorial denso de 384 dimensiones, donde los textos con significados similares, incluso en diferentes idiomas, quedan representados por vectores cercanos entre sí.
+
+* intfloat/multilingual-e5-base: Está diseñado para generar representaciones vectoriales altamente semánticas de frases, párrafos o documentos, con un enfoque explícito en recuperación de información y búsqueda semántica contextualizada.
+
+Todos tres enfocados en realizar un proceso de embedding, con diferencias entre ellos, y con la principal característica que E5 está enfocado en retrieval, lo que significa que están optimizados para alimentar directamente bases de datos vectoriales usadas en sistemas RAG
+
 # Referencias
 * https://aws.amazon.com/es/what-is/retrieval-augmented-generation/
 * https://cloud.google.com/use-cases/retrieval-augmented-generation?hl=es
@@ -51,3 +63,6 @@ Cada palabra o frase se transforma en un vector (una lista de números) que refl
 * https://arrobasystem.com/blogs/blog/retrieval-augmented-generation-revolucionando-la-generacion-de-contenidos-con-inteligencia-artificial
 * https://gustavo-espindola.medium.com/qu%C3%A9-son-los-embeddings-y-c%C3%B3mo-se-utilizan-en-la-inteligencia-artificial-con-python-45b751ed86a5
 * https://openwebinars.net/blog/embeddings/
+* https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2
+* https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2#sentence-transformersparaphrase-multilingual-minilm-l12-v2
+* https://huggingface.co/intfloat/multilingual-e5-base
