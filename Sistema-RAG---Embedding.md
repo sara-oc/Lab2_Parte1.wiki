@@ -46,7 +46,7 @@ Cada palabra o frase se transforma en un vector (una lista de números) que refl
 <img width="800" height="211" alt="image" src="https://github.com/user-attachments/assets/1863c342-705f-4b38-a002-bda7449f9440" />
 
 ## sistema RAG - experto en neumonía
-Objetivo: Se implementó un sistema Retrieval-Augmented Generation (RAG) orientado al dominio clínico de la neumonía, capaz de responder preguntas médicas en español a partir del manual de neumología clínica.
+Objetivo: Se implementó un sistema Retrieval-Augmented Generation (RAG) orientado al dominio clínico de la neumonía, capaz de responder preguntas médicas en español a partir del manual de neumología clínica a través del link: https://www.neumomadrid.org/wp-content/uploads/manual_neumo_nm.pdf en donde se genero un pdf centrandonos en la parte de neumonia.
 El sistema combina modelos de embeddings para la recuperación de contexto y modelos LLM de pregunta–respuesta para generar respuestas precisas y contextualizadas.
 
 ## modelos embedding
