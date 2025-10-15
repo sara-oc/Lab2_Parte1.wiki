@@ -49,39 +49,37 @@ Cada palabra o frase se transforma en un vector (una lista de números) que refl
 Objetivo: Se implementó un sistema Retrieval-Augmented Generation (RAG) orientado al dominio clínico de la neumonía, capaz de responder preguntas médicas en español a partir del manual de neumología clínica.
 El sistema combina modelos de embeddings para la recuperación de contexto y modelos LLM de pregunta–respuesta para generar respuestas precisas y contextualizadas.
 
-##modelos de embeddings evaluados:
+## modelos de embeddings evaluados:
 modelos probados:
 * sentence-transformers/all-MiniLM-l6-v2
 *sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
 *intfloat/multilingual-e5-base
 
 modelos descartados:
-*distiluse-base-multilingual-cased-v2
-*all-mpnet-base-v2
-*sentence-t5-base
-*multi-qa-MiniLM-L6-cos-v
+* distiluse-base-multilingual-cased-v2
+* all-mpnet-base-v2
+* sentence-t5-base
+* multi-qa-MiniLM-L6-cos-v
 
 razones de descarte:
-*Idioma: algunos modelos estaban entrenados solo en inglés, por lo que no entendían bien las preguntas ni el contenido médico en español.
-*Rendimiento: otros modelos necesitaban más tiempo y memoria, pero no daban mejores resultados.
-*Precisión: varios no lograron identificar bien las partes del texto relacionadas con los temas médicos, mostrando información poco relevante.
+* Idioma: algunos modelos estaban entrenados solo en inglés, por lo que no entendían bien las preguntas ni el contenido médico en español.
+* Rendimiento: otros modelos necesitaban más tiempo y memoria, pero no daban mejores resultados.
+* Precisión: varios no lograron identificar bien las partes del texto relacionadas con los temas médicos, mostrando información poco relevante.
 
-##modelo selccionado:
+## modelo selccionado:
 intfloat/multilingual-e5-base : Este modelo ofreció la mejor precisión semántica. Ante la pregunta ¿síntomas de la neumonía?, recuperó el fragmento del texto que describe con exactitud las manifestaciones clínicas: fiebre, escalofríos, tos, expectoración y dolor torácico.
 Demostró una comprensión superior del contexto clínico y de las relaciones semánticas entre términos médicos.
 
 ## modelos question answering
 modelos probados:
-*mrm8488/bert-base-spanish-wwm-cased-finetuned-spa-squad2-es
-*deepset/minilm-uncased-squad2
-*distilbert-base-multilingual-cased
+* mrm8488/bert-base-spanish-wwm-cased-finetuned-spa-squad2-es
+* deepset/minilm-uncased-squad2
+* distilbert-base-multilingual-cased
 
 resultados y descarte:
-*mrm8488/bert-base-spanish-wwm-cased-finetuned-spa-squad2-es: Respuestas completas, coherentes y precisas; reconoce cuándo no hay información suficiente.
-
-*deepset/minilm-uncased-squad2: Rápido y eficiente, pero genera respuestas parciales o erróneas en español.
-
-*distilbert-base-multilingual-cased: Respuestas vagas e incoherentes; bajo desempeño contextual.
+* mrm8488/bert-base-spanish-wwm-cased-finetuned-spa-squad2-es: Respuestas completas, coherentes y precisas; reconoce cuándo no hay información suficiente.
+* deepset/minilm-uncased-squad2: Rápido y eficiente, pero genera respuestas parciales o erróneas en español.
+* distilbert-base-multilingual-cased: Respuestas vagas e incoherentes; bajo desempeño contextual.
 
 
 modelo seleccionado: 
