@@ -52,19 +52,16 @@ El sistema combina modelos de embeddings para la recuperación de contexto y mod
 ## modelos de embeddings evaluados:
 modelos probados:
 * sentence-transformers/all-MiniLM-l6-v2
-*sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
-*intfloat/multilingual-e5-base
+* sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+* intfloat/multilingual-e5-base
 
 modelos descartados:
-* distiluse-base-multilingual-cased-v2
-* all-mpnet-base-v2
-* sentence-t5-base
-* multi-qa-MiniLM-L6-cos-v
+Durante la selección se revisaron otras alternativas. Sin embargo, se decidió no incluirlas en las pruebas principales porque no aportaban ventajas significativas frente a los modelos elegidos.
 
-razones de descarte:
-* Idioma: algunos modelos estaban entrenados solo en inglés, por lo que no entendían bien las preguntas ni el contenido médico en español.
-* Rendimiento: otros modelos necesitaban más tiempo y memoria, pero no daban mejores resultados.
-* Precisión: varios no lograron identificar bien las partes del texto relacionadas con los temas médicos, mostrando información poco relevante.
+Razones de descarte:
+* Algunos modelos están entrenados principalmente en inglés, lo que limita su comprensión del idioma español y reduce la calidad de los resultados en textos médicos.
+* Otros presentan un tamaño mayor y requieren más recursos computacionales (tiempo y memoria), sin ofrecer mejoras notables en la precisión o relevancia de las respuestas.
+* En general, se priorizó mantener un equilibrio entre rendimiento, compatibilidad con español y eficiencia, seleccionando solo los modelos que cumplían con estos criterios.
 
 ## modelo selccionado:
 intfloat/multilingual-e5-base : Este modelo ofreció la mejor precisión semántica. Ante la pregunta ¿síntomas de la neumonía?, recuperó el fragmento del texto que describe con exactitud las manifestaciones clínicas: fiebre, escalofríos, tos, expectoración y dolor torácico.
