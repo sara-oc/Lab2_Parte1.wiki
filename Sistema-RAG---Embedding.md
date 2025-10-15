@@ -32,16 +32,6 @@ De este modo, el texto resultante no solo refleja las habilidades lingüísticas
 
 4. Para mantener la precisión del sistema, es necesario actualizar periódicamente la biblioteca de conocimiento. De esta forma, el sistema RAG se mantiene dinámico y vigente, evitando que la información se vuelva obsoleta con el tiempo.
 
-## Algunos módelos de sistema RAG
-Para efectos de este proyecto se usaron:
-
-* mrm8488/bert-base-spanish-wwm-cased-finetuned-spa-squad2-es: Eeste modelo puede entender preguntas escritas en español y encontrar la respuesta exacta dentro de un texto, siendo muy útil para la comprensión de texto monlinguües.
-
-* deepset/minilm-uncased-squad2: Este modelo es una versión más ligera y eficiente. Se usa cuando se necesitan respuestas precisas y rápidas a partir de textos en inglés. El propósito en este proyecto es comprobar si un módelo en inglés puede mantener un buen rendimiento con documentos en español ya que presenta gran eficiencia y generalización, además de ser ampliamente probado en tareas de comprensión lectora
-
-* distilbert/distilbert-base-multilingual-cased: Este modelo es una versión más pequeña y rápida. Diseñado para entender y procesar varios idiomas al mismo tiempo. Se utiliza en tareas como clasificación de texto, análisis de sentimientos, búsqueda semántica o comprensión de preguntas en distintos idiomas.
-
-Los tres modelos permiten contrastar precisión, idioma y eficiencia ya que se evalua en español, ingles y multilingüe
 
 # Embeddings
 
@@ -55,16 +45,49 @@ Cada palabra o frase se transforma en un vector (una lista de números) que refl
 
 <img width="800" height="211" alt="image" src="https://github.com/user-attachments/assets/1863c342-705f-4b38-a002-bda7449f9440" />
 
-## Algunos módelos de embedding
-Para efectos de este proyecto se usaron:
+## sistema RAG - experto en neumonía
+Objetivo: Se implementó un sistema Retrieval-Augmented Generation (RAG) orientado al dominio clínico de la neumonía, capaz de responder preguntas médicas en español a partir del manual de neumología clínica.
+El sistema combina modelos de embeddings para la recuperación de contexto y modelos LLM de pregunta–respuesta para generar respuestas precisas y contextualizadas.
 
-* sentence-transformers/all-MiniLM-L6-v2: Diseñado y optimizado para representar oraciones, párrafos o documentos completos como vectores densos de 384 dimensiones. Este modelo mapea cada texto a un espacio vectorial semántico, donde las frases con significados similares quedan más próximas entre sí. Está enfocado en el Inglés
+##modelos de embeddings evaluados:
+modelos probados:
+* sentence-transformers/all-MiniLM-l6-v2
+*sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+*intfloat/multilingual-e5-base
 
-* sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2: Está diseñado para mapear oraciones y párrafos a un espacio vectorial denso de 384 dimensiones, donde los textos con significados similares, incluso en diferentes idiomas, quedan representados por vectores cercanos entre sí.
+modelos descartados:
+*distiluse-base-multilingual-cased-v2
+*all-mpnet-base-v2
+*sentence-t5-base
+*multi-qa-MiniLM-L6-cos-v
 
-* intfloat/multilingual-e5-base: Está diseñado para generar representaciones vectoriales altamente semánticas de frases, párrafos o documentos, con un enfoque explícito en recuperación de información y búsqueda semántica contextualizada.
+razones de descarte:
+*Idioma: algunos modelos estaban entrenados solo en inglés, por lo que no entendían bien las preguntas ni el contenido médico en español.
+*Rendimiento: otros modelos necesitaban más tiempo y memoria, pero no daban mejores resultados.
+*Precisión: varios no lograron identificar bien las partes del texto relacionadas con los temas médicos, mostrando información poco relevante.
 
-Todos tres enfocados en realizar un proceso de embedding, con diferencias entre ellos, y con la principal característica que E5 está enfocado en retrieval, lo que significa que están optimizados para alimentar directamente bases de datos vectoriales usadas en sistemas RAG
+##modelo selccionado:
+intfloat/multilingual-e5-base : Este modelo ofreció la mejor precisión semántica. Ante la pregunta ¿síntomas de la neumonía?, recuperó el fragmento del texto que describe con exactitud las manifestaciones clínicas: fiebre, escalofríos, tos, expectoración y dolor torácico.
+Demostró una comprensión superior del contexto clínico y de las relaciones semánticas entre términos médicos.
+
+## modelos question answering
+modelos probados:
+*mrm8488/bert-base-spanish-wwm-cased-finetuned-spa-squad2-es
+*deepset/minilm-uncased-squad2
+*distilbert-base-multilingual-cased
+
+resultados y descarte:
+*mrm8488/bert-base-spanish-wwm-cased-finetuned-spa-squad2-es: Respuestas completas, coherentes y precisas; reconoce cuándo no hay información suficiente.
+
+*deepset/minilm-uncased-squad2: Rápido y eficiente, pero genera respuestas parciales o erróneas en español.
+
+*distilbert-base-multilingual-cased: Respuestas vagas e incoherentes; bajo desempeño contextual.
+
+
+modelo seleccionado: 
+mrm8488/bert-base-spanish-wwm-cased-finetuned-spa-squad2-es: Fue el más preciso y confiable en tareas de pregunta–respuesta sobre textos médicos en español. Su entrenamiento con SQuAD2-es le permite identificar tanto respuestas correctas como la ausencia de información pertinente, mostrando un entendimiento profundo del lenguaje clínico.
+
+
 
 # Referencias
 * https://aws.amazon.com/es/what-is/retrieval-augmented-generation/
