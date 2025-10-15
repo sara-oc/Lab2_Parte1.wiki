@@ -49,7 +49,8 @@ Cada palabra o frase se transforma en un vector (una lista de números) que refl
 Objetivo: Se implementó un sistema Retrieval-Augmented Generation (RAG) orientado al dominio clínico de la neumonía, capaz de responder preguntas médicas en español a partir del manual de neumología clínica.
 El sistema combina modelos de embeddings para la recuperación de contexto y modelos LLM de pregunta–respuesta para generar respuestas precisas y contextualizadas.
 
-## modelos de embedding: 
+
+
 modelos probados:
 * sentence-transformers/all-MiniLM-l6-v2
 * sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
